@@ -12,11 +12,21 @@ internal static class Program
 {
     private static readonly SemaphoreSlim Slots = new SemaphoreSlim(100, 100);
     private static readonly object LogLock = new object();
+    private static readonly string GameHost = Environment.GetEnvironmentVariable("NRO_BRIDGE_GAME_HOST") ?? "127.0.0.1";
+    private static readonly string AllowedOrigin = Environment.GetEnvironmentVariable("NRO_BRIDGE_ORIGIN") ?? "https://nro2.online";
+    private static readonly string LogDirectory = Environment.GetEnvironmentVariable("NRO_BRIDGE_LOG_DIR") ?? "C:\\Nro2Data\\GameWebBridge";
 
     private static void Log(string message)
     {
         lock (LogLock)
-            File.AppendAllText("C:\\Nro2Data\\GameWebBridge\\bridge.log", DateTime.UtcNow.ToString("o") + " " + message + Environment.NewLine);
+        {
+            try
+            {
+                Directory.CreateDirectory(LogDirectory);
+                File.AppendAllText(Path.Combine(LogDirectory, "bridge.log"), DateTime.UtcNow.ToString("o") + " " + message + Environment.NewLine);
+            }
+            catch (IOException) { }
+        }
     }
 
     private static void Main()
@@ -40,6 +50,13 @@ internal static class Program
             context.Response.Close();
             return;
         }
+        var origin = context.Request.Headers["Origin"];
+        if (!string.Equals(origin, AllowedOrigin, StringComparison.OrdinalIgnoreCase))
+        {
+            context.Response.StatusCode = 403;
+            context.Response.Close();
+            return;
+        }
         if (!await Slots.WaitAsync(0))
         {
             context.Response.StatusCode = 503;
@@ -50,7 +67,8 @@ internal static class Program
         {
             using (var game = new TcpClient())
             {
-                await game.ConnectAsync(IPAddress.Loopback, 14445);
+                game.NoDelay = true;
+                await game.ConnectAsync(GameHost, 14445);
                 var web = (await context.AcceptWebSocketAsync(null)).WebSocket;
                 Log("websocket connected");
                 using (web)
@@ -61,6 +79,8 @@ internal static class Program
                     await Task.WhenAny(upstream, downstream);
                     Log("websocket disconnected");
                     try { web.Abort(); } catch { }
+                    game.Close();
+                    try { await Task.WhenAll(upstream, downstream); } catch { }
                 }
             }
         }
