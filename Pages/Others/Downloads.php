@@ -9,13 +9,13 @@ include '../../Controllers/Header.php';
                     <div class="row">
 
                     <div class="row">
-    <!-- iOS tf Download -->
+    <!-- iOS Download -->
     <div class="col-md-4 mt-1">
         <div class="card download-bg suggestion text-center">
             <div class="card-body">
-                <h5 class="card-title">Ios Testflight</h5>
-                <p class="card-text">Bản TestFlight đang được chuẩn bị.</p>
-                <span class="btn btn-secondary mt-1 disabled">Chưa có bản tải</span>
+                <h5 class="card-title">iOS (IPA)</h5>
+                <p class="card-text">Tải bản IPA chưa ký. Cần ký ứng dụng trước khi cài trên iPhone; TestFlight đang được chuẩn bị.</p>
+                <a href="/download/NgocRong2.ipa" class="btn btn-danger mt-1">Tải IPA</a>
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@ include '../../Controllers/Header.php';
         <div class="card download-bg suggestion text-center">
             <div class="card-body">
                 <h5 class="card-title">Windows</h5>
-                <p class="card-text">Tải launcher một lần; các bản game PC mới sẽ được cập nhật khi mở launcher.</p>
+                <p class="card-text">Bản PC 0.0.5. Tải launcher một lần; game sẽ được cập nhật khi mở launcher.</p>
                 <a href="/download/NRO2-Launcher.zip" class="btn btn-danger mt-1">Tải Launcher PC</a>
             </div>
         </div>
@@ -34,8 +34,8 @@ include '../../Controllers/Header.php';
         <div class="card download-bg suggestion text-center">
             <div class="card-body">
                 <h5 class="card-title">Android</h5>
-                <p class="card-text">Bản Android 0.0.4 thử nghiệm, màn hình ngang, ký bằng Android Debug.</p>
-                <a href="/download/NRO2-test.apk?v=0.0.4" class="btn btn-danger mt-1">Tải APK</a>
+                <p class="card-text">Bản Android 0.0.5, màn hình ngang; cài đè được bản APK 0.0.4.</p>
+                <a href="/download/NRO2-test.apk?v=0.0.5" class="btn btn-danger mt-1">Tải APK</a>
             </div>
         </div>
     </div>
