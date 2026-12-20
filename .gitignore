@@ -13,6 +13,9 @@ my.ini
 !database/nro2_web_compat.sql
 *.sql.gz
 *.zip
+*.apk
+*.ipa
+download/pc/
 Launcher/bin/
 Launcher/obj/
 *.rar
