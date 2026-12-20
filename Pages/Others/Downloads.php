@@ -34,7 +34,7 @@ include '../../Controllers/Header.php';
         <div class="card download-bg suggestion text-center">
             <div class="card-body">
                 <h5 class="card-title">Android</h5>
-                <p class="card-text">Bản Android 0.0.3 thử nghiệm, ký bằng Android Debug.</p>
+                <p class="card-text">Bản Android 0.0.4 thử nghiệm, màn hình ngang, ký bằng Android Debug.</p>
                 <a href="/download/NRO2-test.apk" class="btn btn-danger mt-1">Tải APK</a>
             </div>
         </div>
