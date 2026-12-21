@@ -1,4 +1,8 @@
 <?php
+require_once __DIR__ . '/../../Controllers/Connections.php';
+require_once __DIR__ . '/../../Controllers/Sessions.php';
+require_once __DIR__ . '/../../Controllers/Configs.php';
+
 function isValidUsername($Username)
 {
     return ctype_alnum($Username);
@@ -52,7 +56,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 } elseif (isset($_POST['submit'])) {
     $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Vui lòng nhập tên đăng nhập và mật khẩu!</div>';
 }
-include '../../Controllers/Header.php';
+require_once __DIR__ . '/../../Controllers/Header.php';
 ?>
 <div class="container pb-5">
     <form class="form-signin" method="post">
