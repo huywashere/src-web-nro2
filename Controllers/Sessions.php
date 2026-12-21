@@ -1,9 +1,17 @@
 <?php
 if (session_status() == PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
     session_start();
 }
 
 date_default_timezone_set('Asia/Ho_Chi_Minh');
+
+require_once __DIR__ . '/RememberLogin.php';
+if (empty($_SESSION['account']) && $conn !== null && !empty($_COOKIE[NRO_REMEMBER_COOKIE])) {
+    rememberLoginRestore($conn);
+}
 
 $_Login = null;
 $_Users = $_SESSION['account'] ?? null;

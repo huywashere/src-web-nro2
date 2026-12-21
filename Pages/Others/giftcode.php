@@ -23,19 +23,7 @@ require_once '../../Controllers/Configs.php';
                         <?php
                         // Danh sách giftcode
                         $giftcodes = [
-                            "Danh Sách code Bản Test:",
-                            "- 🎖️ hoiuc",
-                            "- 💎 hoiuc1",
-                            "- 🛹 hoiuc2",
-                            "- 🎁 hoiuc3",
-                            "- ✨ 1 hoiuc4",
-                            "- 🎉 1 hoiuc5:",
-                            "  + 🤖 hoiuc6",
-                            "  + 🤖 hoiuc7",
-                            "  + 📦 hoiuc8",
-                            "  + 📦 hoiuc9",
-                            "  + 🧵 hoiuc10",
-                            "  + 🖤 Chúc mọi người những ngày cuối năm vui vẻ!! "
+                            "tanthu"
                         ];
 
                         // Hiển thị danh sách giftcode

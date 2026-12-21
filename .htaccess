@@ -62,6 +62,6 @@ AddType application/octet-stream .ipa
     deny from all
 </Files>
 
-<FilesMatch "\.(jpg|jpeg|png|gif|svg|css|js)$">
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|css|js)$">
     Header set Cache-Control "max-age=31536000"
 </FilesMatch>

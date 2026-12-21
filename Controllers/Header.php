@@ -1,7 +1,7 @@
 <?php
-include 'Connections.php';
-include 'Sessions.php';
-include 'Configs.php';
+require_once __DIR__ . '/Connections.php';
+require_once __DIR__ . '/Sessions.php';
+require_once __DIR__ . '/Configs.php';
 
 $isPaymentPage = preg_match('~^/Users/Payment(?:/|\?|$)~i', $_SERVER['REQUEST_URI'] ?? '') === 1;
 if (($_Login === null && strpos($_SERVER['REQUEST_URI'], '/Users/') !== false && !$isPaymentPage) || ($_Login == true && strpos($_SERVER['REQUEST_URI'], '/Auth/') !== false)) {
@@ -53,7 +53,7 @@ if (isset($_FixWeb) && $_FixWeb == 1) {
             <div class="main">
                 <div class="text-center h-auto">
                 <script src="/file/animation.js?v=3"></script>
-                <img src="/Assets/Images/logo2.gif" class="header-logo" alt="Banner" id="banner"width="480" height="160">
+                <img src="/Assets/Images/<?= $_Logo ?>" class="header-logo" alt="Ngọc Rồng 2 Online" id="banner" width="480" height="162" decoding="async" fetchpriority="high">
                 </div>
                 <div id="customToast" class="custom-toast"></div>
                 <div class="ant-col ant-col-xs-24 ant-col-sm-24 ant-col-md-24">
@@ -63,6 +63,7 @@ if (isset($_FixWeb) && $_FixWeb == 1) {
                                 <a href="/Others/Downloads" class="ant-space-item image-button">
                                     <img src="\Assets\Images\img-viewmore.png" alt="Button Image" style="width: 165px;">
                                 </a>
+                                <a href="/Forum.php" class="ant-space-item forum-header-button" aria-label="Mở diễn đàn">DIỄN ĐÀN</a>
                               
                              <a href="/Users/Payment" class="ant-space-item image-button">
                                     <img src="\Assets\Images\img-napthe.png" alt="Button Image" style="width: 165px;">
@@ -70,6 +71,13 @@ if (isset($_FixWeb) && $_FixWeb == 1) {
                         </div>
                     </div>
                 </div>
+
+                <style>
+                    .space-header-menu {display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+                    .forum-header-button {display:inline-flex;align-items:center;justify-content:center;min-width:155px;height:47px;padding:0 15px;border:4px double #ffcb52;border-radius:12px;background:linear-gradient(#c24319,#8d1607);box-shadow:0 0 0 2px #8d1607,inset 0 0 0 2px #fff0b8,0 4px 8px #400d0866;color:#fff;font-size:17px;font-weight:800;text-shadow:1px 2px #681303;text-decoration:none;white-space:nowrap}
+                    .forum-header-button:hover,.forum-header-button:focus {color:#fff;background:linear-gradient(#e76525,#a9210c)}
+                    @media(max-width:580px){.space-header-menu{gap:4px;flex-wrap:nowrap}.space-header-menu .image-button img{width:min(28vw,165px)!important}.forum-header-button{min-width:0;width:28vw;height:40px;padding:0 3px;font-size:clamp(10px,3vw,16px)}}
+                </style>
 
 
 
@@ -145,7 +153,7 @@ if (isset($_FixWeb) && $_FixWeb == 1) {
             </div>
             <div class="modal-body text-center">
                 <div class="my-2">
-                    <img alt="Logo" src="/Assets/Images/" class="logo" style="max-width: 200px;">
+                    <img alt="Ngọc Rồng 2 Online" src="/Assets/Images/<?= $_Logo ?>" class="logo" style="max-width: 200px;">
                 </div>
                 <div class="fw-semibold mb-3" style="font-size: 18px; color: red; border: 2px solid black; padding: 10px; border-radius: 5px; position: relative; display: inline-block;">
                     <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; background-color: red; border-radius: 50%;"></span>

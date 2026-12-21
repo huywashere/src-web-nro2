@@ -21,13 +21,14 @@ if (empty($_SESSION['payment_csrf']) || !is_string($_POST['csrf'] ?? null)
     exit;
 }
 $amount = filter_var($_POST['amount'] ?? null, FILTER_VALIDATE_INT);
-if (!in_array($amount, [20000, 50000, 100000, 200000, 500000, 1000000, 2000000], true)) {
+if (!in_array($amount, [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000], true)) {
     http_response_code(422);
     echo json_encode(['error' => 'Số tiền không hợp lệ.']);
     exit;
 }
 $config = apipayConfig();
-if ($config['accessKey'] === '' || $config['secretKey'] === '' || $config['webhookSecret'] === '') {
+if ($config['accessKey'] === '' || $config['secretKey'] === ''
+    || $config['webhookSecret'] === '' || $config['bankPublicId'] === '') {
     http_response_code(503);
     echo json_encode(['error' => 'ApiPay chưa được cấu hình.']);
     exit;

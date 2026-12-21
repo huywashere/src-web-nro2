@@ -22,3 +22,6 @@ Launcher/obj/
 *.7z
 .env
 .env.*
+play/Build/
+play/TemplateData/
+GameWebBridge/*-local.exe

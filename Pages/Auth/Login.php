@@ -1,5 +1,4 @@
 <?php
-include '../../Controllers/Header.php';
 function isValidUsername($Username)
 {
     return ctype_alnum($Username);
@@ -22,9 +21,16 @@ function loginUser($Username, $Password, $conn, $next)
 
         if ($select !== false && $select['password'] == $Password) {
             // Mã hoá đầu ra để tránh XSS khi hiển thị Username
-            $_SESSION['account'] = htmlspecialchars($Username, ENT_QUOTES, 'UTF-8');
+            session_regenerate_id(true);
+            $_SESSION['account'] = $select['username'];
             $_SESSION['id'] = $select['id'];
-            echo '<script>window.location.href = ' . json_encode($next === 'payment' ? '/Users/Payment' : '/') . ';</script>';
+            if (!empty($_COOKIE[NRO_REMEMBER_COOKIE])) {
+                rememberLoginRevoke($conn);
+            }
+            if (!empty($_POST['remember'])) {
+                rememberLoginIssue($conn, (int)$select['id']);
+            }
+            header('Location: ' . ($next === 'payment' ? '/Users/Payment' : '/'));
             exit();
         } else {
             $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Tên đăng nhập hoặc mật khẩu không hợp lệ, vui lòng kiểm tra lại!</div>';
@@ -46,6 +52,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 } elseif (isset($_POST['submit'])) {
     $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Vui lòng nhập tên đăng nhập và mật khẩu!</div>';
 }
+include '../../Controllers/Header.php';
 ?>
 <div class="container pb-5">
     <form class="form-signin" method="post">
@@ -69,7 +76,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
                 </div>
                 <div class="checkbox mb-3">
                     <label>
-                        <input type="checkbox" class="form-checkbox" name="remember" value="forever"> Nhớ đăng nhập
+                        <input type="checkbox" class="form-checkbox" name="remember" value="30days" checked> Nhớ đăng nhập 30 ngày
                     </label>
                 </div>
                 <div class="form-group text-center">

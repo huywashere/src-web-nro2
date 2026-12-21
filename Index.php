@@ -42,6 +42,7 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
     }
     .manage-body {
     background-image: url('/Assets/Images/bgRank.png');
+    background-image: image-set(url('/Assets/Images/bgRank.webp') type('image/webp'), url('/Assets/Images/bgRank.png') type('image/png'));
     background-size: 1000px 970px; /* Chiều rộng 500px, chiều cao 300px */
     background-position: center;
     background-repeat: no-repeat;
@@ -77,7 +78,7 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
     </div>
     <div class="ant-list-item-meta">
         <div class="text-container">
-            <a href="\Pages\Others\Giftcode.php" style="color:rgb(240, 46, 46); font-weight: 800 !important;">
+            <a href="/Pages/Others/giftcode.php" style="color:rgb(240, 46, 46); font-weight: 800 !important;">
                  MÃ QUÀ TẶNG
             </a>
         </div>
@@ -123,23 +124,7 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
     </div>
 </div> -->
 
-<!-- Sự kiện NRO-->
-<div class="post-item d-flex align-items-center my-2 justify-content-between">
-    <div class="post-image">
-        <img src="/Assets/Images/goku.png" alt="hd">
-    </div>
-    <div class="ant-list-item-meta">
-        <div class="text-container">
-            <a href="/Pages/Others/Sukien5.php" style="color:rgb(240, 46, 46); font-weight: 800 !important;">Giải Thưởng Đua Top
-            </a>
-        </div>
-    </div>
-    <div>
-        <img width="30px" src="/Assets/Images/d__modal.png" alt="tick">
-    </div>
-</div>
-
-<!-- Hướng dẫn cơ bản -->
+<!-- Sự kiện Giáng Sinh -->
 <div class="mt-4">
     <div class="post-item d-flex align-items-center my-2 justify-content-between">
         <div class="post-image">
@@ -147,8 +132,8 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
         </div>
         <div class="ant-list-item-meta">
             <div class="text-container">
-                <a href="\Pages\Others\Sukien.php" style="color:rgb(240, 46, 46); font-weight: 800 !important;">
-                     Hướng dẫn cơ bản 
+                <a href="/Pages/Others/Noel.php" style="color:rgb(240, 46, 46); font-weight: 800 !important;">
+                     Sự kiện Giáng Sinh
                 </a>
             </div>
         </div>
@@ -194,13 +179,13 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
                 SUBSTRING_INDEX(SUBSTRING_INDEX(REPLACE(REPLACE(data_point, '[', ''), ']', ''), ',', 2), ',', -1) 
                 AS UNSIGNED
             ) DESC 
-        LIMIT 10;
+        LIMIT 15;
         ";
         $stmt = $conn ? $conn->prepare($query) : null;
         if ($stmt) $stmt->execute();
         if ($stmt && $stmt->rowCount() > 0) {
             echo '
-            <table class="table table-bordered table-hover" style="margin-top: 5px">
+            <table id="top-power-table" class="table table-bordered table-hover" style="margin-top: 5px">
                 <thead class="text-center">
                     <tr class="border-solid border-2">
                         <th>TOP</th>
@@ -272,13 +257,13 @@ echo '
     <div class="alert" style="display: flex;">
     </div>';
 
-$query = "SELECT username, tongnap FROM account ORDER BY tongnap DESC LIMIT 5";
+$query = "SELECT username, tongnap FROM account ORDER BY tongnap DESC, id ASC LIMIT 10";
 $stmt = $conn ? $conn->prepare($query) : null;
 if ($stmt) $stmt->execute();
 
 if ($stmt && $stmt->rowCount() > 0) {
     echo '
-    <table class="table table-bordered table-hover" style="margin-top: 5px">
+    <table id="top-nap-table" class="table table-bordered table-hover" style="margin-top: 5px">
         <thead class="text-center">
             <tr class="border-solid border-2">
                 <th>TOP</th>
@@ -336,6 +321,93 @@ if ($stmt && $stmt->rowCount() > 0) {
 </div>
 
 <script>
+const topPowerTable = document.getElementById('top-power-table');
+if (topPowerTable) {
+    const topPowerBody = topPowerTable.tBodies[0];
+    async function refreshTopPower() {
+        if (document.hidden) return;
+        try {
+            const response = await fetch('/Api/TopPower.php', {cache: 'no-store'});
+            if (!response.ok) return;
+            const data = await response.json();
+            if (!Array.isArray(data.rows)) return;
+            const body = document.createElement('tbody');
+            body.className = 'text-center';
+            data.rows.slice(0, 15).forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-solid border-2 bg-orange-200';
+                const rank = document.createElement('th');
+                if (index < 3) {
+                    const img = document.createElement('img');
+                    img.src = '/Assets/Images/top-' + (index + 1) + '.png';
+                    img.alt = 'Top ' + (index + 1);
+                    img.className = 'top-rank';
+                    rank.appendChild(img);
+                } else {
+                    rank.textContent = String(index + 1);
+                }
+                const name = document.createElement('th');
+                name.textContent = row.name;
+                const power = document.createElement('th');
+                power.textContent = Number(row.power).toLocaleString('vi-VN');
+                const gift = document.createElement('th');
+                gift.textContent = index < 3 ? 'VIP' : 'OUT';
+                tr.append(rank, name, power, gift);
+                body.appendChild(tr);
+            });
+            topPowerBody.replaceWith(body);
+        } catch (error) {
+            console.warn('Không cập nhật được top sức mạnh', error);
+        }
+    }
+    setInterval(refreshTopPower, 10000);
+    document.addEventListener('visibilitychange', refreshTopPower);
+    refreshTopPower();
+}
+// Cập nhật top nạp theo dữ liệu đã ghi nhận trong DB mà không tải lại toàn trang.
+const topNapTable = document.getElementById('top-nap-table');
+if (topNapTable) {
+    const topNapBody = topNapTable.tBodies[0];
+    async function refreshTopNaps() {
+        if (document.hidden) return;
+        try {
+            const response = await fetch('/Api/TopNaps.php', {cache: 'no-store'});
+            if (!response.ok) return;
+            const data = await response.json();
+            if (!Array.isArray(data.rows)) return;
+            const body = document.createElement('tbody');
+            body.className = 'text-center';
+            data.rows.slice(0, 10).forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-solid border-2 bg-orange-200';
+                const rank = document.createElement('th');
+                if (index < 3) {
+                    const img = document.createElement('img');
+                    img.src = '/Assets/Images/top-' + (index + 1) + '.png';
+                    img.alt = 'Top ' + (index + 1);
+                    img.className = 'top-rank';
+                    rank.appendChild(img);
+                } else {
+                    rank.textContent = String(index + 1);
+                }
+                const name = document.createElement('th');
+                name.textContent = row.name;
+                const total = document.createElement('th');
+                total.textContent = Number(row.total).toLocaleString('vi-VN');
+                const gift = document.createElement('th');
+                gift.textContent = index < 3 ? 'VIP' : 'OUT';
+                tr.append(rank, name, total, gift);
+                body.appendChild(tr);
+            });
+            topNapBody.replaceWith(body);
+        } catch (error) {
+            console.warn('Không cập nhật được top nạp', error);
+        }
+    }
+    setInterval(refreshTopNaps, 5000);
+    document.addEventListener('visibilitychange', refreshTopNaps);
+    refreshTopNaps();
+}
 // Thời gian kết thúc từ PHP
 const endTime = <?php echo $endTime; ?> * 1000; // Chuyển sang mili giây
 const countdownElement = document.getElementById('countdown').querySelector('strong');

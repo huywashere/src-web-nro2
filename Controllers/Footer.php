@@ -4,8 +4,7 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="my-2">
-                    <div class="text-center"><img alt="Logo" src="/Assets/Images/logo2.gif" class="logo"
-                            style="max-width: 200px;"></div>
+                    <div class="text-center"><img alt="Ngọc Rồng 2 Online" src="/Assets/Images/<?= $_Logo ?>" class="logo" loading="lazy" decoding="async" style="max-width: 200px;"></div>
                 </div>
                 <div class="text-center fw-semibold">
                     <div class="mb-2" style="font-size: 14px;">THÔNG BÁO</div>
@@ -35,11 +34,11 @@
         <div class="modal-content">
             <div class="modal-body d-flex justify-content-center align-items-center">
                 <div class="my-2 text-center">
-                    <div><img alt="Logo" src="/Assets/Images/logo2.gif" class="logo" style="max-width: 200px;"></div>
+                    <div><img alt="Ngọc Rồng 2 Online" src="/Assets/Images/<?= $_Logo ?>" class="logo" loading="lazy" decoding="async" style="max-width: 200px;"></div>
                     <div class="mt-2">
                         <h3 style="font-size: 1.27em;">Xác nhận kích hoạt tài khoản</h3>
                         <h4 style="font-size: 1.1em;">Sau khi kích hoạt, bạn sẽ mở khóa các tính năng giao dịch</h4>
-                        <b style="color: green;">Phí kích hoạt: 10,000 Coin</b>
+                        <b style="color: green;">Phí kích hoạt: 1 Coin</b>
                         <div class="mt-2">
                             <img src="\Assets\Images\btn_xacnhan.png" alt="Kích Hoạt" style="width: 130px; cursor: pointer;"
                                 onclick="activateAccount()">
@@ -59,17 +58,12 @@
         <div class="modal-content">
             <div class="modal-body d-flex justify-content-center align-items-center">
                 <div class="my-2 text-center">
-                    <div><img alt="Logo" src="/Assets/Images/logo2.gif" class="logo" style="max-width: 200px;"></div>
+                    <div><img alt="Ngọc Rồng 2 Online" src="/Assets/Images/<?= $_Logo ?>" class="logo" loading="lazy" decoding="async" style="max-width: 200px;"></div>
                     <div class="mt-2">
                         <h3 style="font-size: 1.27em;">Mã Gift Code Của Game</h3>
 
                         <div class="gift-codes" style="padding: 10px; background-color: #fdf8da;">
     <p style="border: 3px solid #bd9c09; background-color: #f8f8f8; font-family: Arial, sans-serif; color: #333;">tanthu</p>
-    <p style="border: 3px solid #bd9c09; background-color: #f8f8f8; font-family: Arial, sans-serif; color: #333;">ngocrong</p>
-    <p style="border: 3px solid #bd9c09; background-color: #f8f8f8; font-family: Arial, sans-serif; color: #333;">thoivang</p>
-    <p style="border: 3px solid #bd9c09; background-color: #f8f8f8; font-family: Arial, sans-serif; color: #333;">nrokiwi</p>
-    <p style="border: 3px solid #bd9c09; background-color: #f8f8f8; font-family: Arial, sans-serif; color: #333;">he2024</p>
-    <!-- Thêm mã gift code khác nếu cần -->
 </div>
 
 

@@ -6,10 +6,20 @@ function apipayConfig(): array
         'accessKey' => getenv('APIPAY_ACCESS_KEY') ?: '',
         'secretKey' => getenv('APIPAY_SECRET_KEY') ?: '',
         'webhookSecret' => getenv('APIPAY_WEBHOOK_SECRET') ?: '',
-        'bankPublicId' => 'cmx5odshf04hs01rxbi4qsxaz',
+        'bankPublicId' => getenv('APIPAY_BANK_PUBLIC_ID') ?: '',
+        'redirectUrl' => 'https://nro2.online/Users/Payment',
         'telegramBotToken' => getenv('NRO_BANK_NOTI_BOT_TOKEN') ?: '',
         'telegramChatIds' => ['5320315719', '6674275485'],
     ];
+}
+
+function apipayPayUrlValid(string $url): bool
+{
+    $parts = parse_url($url);
+    return is_array($parts)
+        && ($parts['scheme'] ?? '') === 'https'
+        && ($parts['host'] ?? '') === 'pay.apipay.vn'
+        && !isset($parts['user']) && !isset($parts['pass']);
 }
 
 function apipayNotifyTelegram(array $config, array $transaction): bool
@@ -91,6 +101,7 @@ function apipayCreateRequest(array $config, int $amount, string $content): array
         'amount' => (string)$amount,
         'content' => $content,
         'title' => 'Nap tien NRO 2',
+        'redirectUrl' => $config['redirectUrl'],
     ], JSON_THROW_ON_ERROR);
     $request = curl_init('https://app.apipay.vn/v1/client/payment-requests');
     curl_setopt_array($request, [
@@ -108,7 +119,8 @@ function apipayCreateRequest(array $config, int $amount, string $content): array
     curl_close($request);
     $data = $response === false ? null : json_decode($response, true);
     if ($status !== 201 || !is_array($data['data'] ?? null)
-        || empty($data['data']['publicId']) || empty($data['data']['payUrl'])) {
+        || empty($data['data']['publicId']) || empty($data['data']['payUrl'])
+        || !is_string($data['data']['payUrl']) || !apipayPayUrlValid($data['data']['payUrl'])) {
         throw new RuntimeException('Không tạo được yêu cầu thanh toán ApiPay.');
     }
     return $data['data'];

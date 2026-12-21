@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $_Login === null || $conn === null)
     echo json_encode(['success' => false, 'message' => 'Bạn cần đăng nhập.']);
     exit;
 }
-$stmt = $conn->prepare('UPDATE account SET active = 1, vnd = vnd - 10000 WHERE id = ? AND active IN (0, -1) AND vnd >= 10000');
+$stmt = $conn->prepare('UPDATE account SET active = 1, vnd = vnd - 1 WHERE id = ? AND active IN (0, -1) AND vnd >= 1');
 $stmt->execute([(int)$_Id]);
 echo json_encode($stmt->rowCount() === 1
     ? ['success' => true, 'message' => 'Kích hoạt thành công.']

@@ -1,10 +1,20 @@
 <?php
-session_start(); // Start the session
 
-// Destroy all session variables
-session_unset();
+if ($conn !== null) {
+    rememberLoginRevoke($conn);
+} else {
+    rememberLoginClearCookie();
+}
+$_SESSION = [];
+$params = session_get_cookie_params();
+setcookie(session_name(), '', [
+    'expires' => time() - 3600,
+    'path' => $params['path'],
+    'domain' => $params['domain'],
+    'secure' => $params['secure'],
+    'httponly' => $params['httponly'],
+    'samesite' => $params['samesite'] ?: 'Lax',
+]);
 session_destroy();
-
-// Redirect to the root directory
-header("Location: /");
+header('Location: /');
 exit();
