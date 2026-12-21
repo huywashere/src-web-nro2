@@ -7,8 +7,11 @@
     <Nullable>enable</Nullable>
     <AssemblyName>NRO2-Launcher</AssemblyName>
     <ApplicationTitle>NRO 2 Launcher</ApplicationTitle>
+    <ApplicationIcon>Assets\launcher-logo.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="manifest-public-key.pem" LogicalName="NRO2.ManifestPublicKey" />
+    <EmbeddedResource Include="Assets\launcher-logo.png" LogicalName="NRO2.LauncherLogo" />
+    <EmbeddedResource Include="Assets\launcher-logo.ico" LogicalName="NRO2.LauncherIcon" />
   </ItemGroup>
 </Project>

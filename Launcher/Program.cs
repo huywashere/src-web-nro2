@@ -9,6 +9,8 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
+        using var singleInstance = new Mutex(true, "NRO2-Launcher", out var firstInstance);
+        if (!firstInstance) return;
         ApplicationConfiguration.Initialize();
         Application.Run(new LauncherForm());
     }
@@ -21,25 +23,50 @@ internal sealed class LauncherForm : Form
 {
     private static readonly Uri BaseUri = new("http://180.93.36.20/download/pc/");
     private readonly HttpClient http = new() { Timeout = TimeSpan.FromMinutes(10) };
-    private readonly Label status = new() { Dock = DockStyle.Top, Height = 60, TextAlign = ContentAlignment.MiddleCenter, Text = "Sẵn sàng cập nhật NRO 2" };
-    private readonly ProgressBar progress = new() { Dock = DockStyle.Top, Height = 24 };
-    private readonly Button play = new() { Dock = DockStyle.Bottom, Height = 46, Text = "Cập nhật và chơi" };
+    private readonly Label status = new() { Location = new Point(150, 78), Size = new Size(320, 55), TextAlign = ContentAlignment.MiddleLeft, Text = "Đang chuẩn bị...", AutoEllipsis = true };
+    private readonly ProgressBar progress = new() { Location = new Point(20, 155), Size = new Size(450, 20) };
+    private readonly Button retry = new() { Location = new Point(165, 190), Size = new Size(170, 38), Text = "Thử lại", Visible = false };
 
     public LauncherForm()
     {
-        Text = "NRO 2 Launcher";
-        ClientSize = new Size(420, 170);
+        Text = "Ngọc Rồng 2 Launcher";
+        ClientSize = new Size(490, 245);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
-        Controls.Add(play);
+        StartPosition = FormStartPosition.CenterScreen;
+        BackColor = Color.FromArgb(255, 247, 229);
+        Font = new Font("Segoe UI", 10);
+        using var logoStream = typeof(LauncherForm).Assembly.GetManifestResourceStream("NRO2.LauncherLogo")
+            ?? throw new InvalidDataException("Thiếu logo launcher.");
+        using var logoImage = Image.FromStream(logoStream);
+        Controls.Add(new PictureBox
+        {
+            Location = new Point(20, 20), Size = new Size(112, 112),
+            SizeMode = PictureBoxSizeMode.Zoom, Image = new Bitmap(logoImage)
+        });
+        using var iconStream = typeof(LauncherForm).Assembly.GetManifestResourceStream("NRO2.LauncherIcon")
+            ?? throw new InvalidDataException("Thiếu icon launcher.");
+        Icon = new Icon(iconStream);
+        Controls.Add(new Label
+        {
+            Location = new Point(150, 29), Size = new Size(320, 38),
+            Text = "NGỌC RỒNG 2", Font = new Font("Segoe UI", 19, FontStyle.Bold),
+            ForeColor = Color.FromArgb(151, 51, 16)
+        });
+        retry.BackColor = Color.FromArgb(196, 78, 30);
+        retry.ForeColor = Color.White;
+        retry.FlatStyle = FlatStyle.Flat;
+        Controls.Add(retry);
         Controls.Add(progress);
         Controls.Add(status);
-        play.Click += async (_, _) => await UpdateAndPlayAsync();
+        retry.Click += async (_, _) => await UpdateAndPlayAsync();
+        Shown += async (_, _) => await UpdateAndPlayAsync();
+        FormClosed += (_, _) => http.Dispose();
     }
 
     private async Task UpdateAndPlayAsync()
     {
-        play.Enabled = false;
+        retry.Visible = false;
         var gameRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "game"));
         try
         {
@@ -62,6 +89,7 @@ internal sealed class LauncherForm : Form
             progress.Maximum = manifest.Files.Length;
             progress.Value = 0;
 
+            var updatedFiles = 0;
             foreach (var file in manifest.Files)
             {
                 var relative = file.Path.Replace('\\', '/');
@@ -96,19 +124,22 @@ internal sealed class LauncherForm : Form
                 {
                     if (File.Exists(temporary)) File.Delete(temporary);
                 }
+                updatedFiles++;
                 progress.Value++;
             }
 
             var executable = Path.Combine(gameRoot, "NRO2.exe");
             if (!File.Exists(executable)) throw new FileNotFoundException("Thiếu tệp chạy game.", executable);
-            status.Text = $"Đã cập nhật bản {manifest.Version}. Đang mở game...";
+            status.Text = updatedFiles == 0
+                ? $"Bản {manifest.Version} đã mới nhất. Đang mở game..."
+                : $"Đã cập nhật {updatedFiles} tệp của bản {manifest.Version}. Đang mở game...";
             Process.Start(new ProcessStartInfo(executable) { WorkingDirectory = gameRoot, UseShellExecute = true });
             Close();
         }
         catch (Exception ex)
         {
-            status.Text = "Không thể cập nhật: " + ex.Message;
-            play.Enabled = true;
+            status.Text = "Không thể mở game: " + ex.Message;
+            retry.Visible = true;
         }
     }
 
