@@ -44,6 +44,9 @@ internal static class Program
 
     private static async Task Handle(HttpListenerContext context)
     {
+        // Log requests before validation so local WebGL connection failures are visible.
+        Log("request: websocket=" + context.Request.IsWebSocketRequest +
+            " origin=" + (context.Request.Headers["Origin"] ?? "<none>"));
         if (!context.Request.IsWebSocketRequest)
         {
             context.Response.StatusCode = 400;
@@ -53,6 +56,7 @@ internal static class Program
         var origin = context.Request.Headers["Origin"];
         if (!string.Equals(origin, AllowedOrigin, StringComparison.OrdinalIgnoreCase))
         {
+            Log("rejected origin");
             context.Response.StatusCode = 403;
             context.Response.Close();
             return;
@@ -68,6 +72,7 @@ internal static class Program
             using (var game = new TcpClient())
             {
                 game.NoDelay = true;
+                Log("connecting game server");
                 await game.ConnectAsync(GameHost, 14445);
                 var web = (await context.AcceptWebSocketAsync(null)).WebSocket;
                 Log("websocket connected");
