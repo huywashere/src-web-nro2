@@ -34,8 +34,8 @@ include '../../Controllers/Header.php';
         <div class="card download-bg suggestion text-center">
             <div class="card-body">
                 <h5 class="card-title">Android</h5>
-                <p class="card-text">Bản Android 0.0.5, màn hình ngang; cài đè được bản APK 0.0.4.</p>
-                <a href="/download/NRO2-test.apk?v=0.0.5" class="btn btn-danger mt-1">Tải APK</a>
+                <p class="card-text">Bản Android 0.0.6, có thể cài đè bản 0.0.5.</p>
+                <a href="/download/NRO2-Android-0.0.6.apk" class="btn btn-danger mt-1" download="NRO2-Android-0.0.6.apk">Tải APK</a>
             </div>
         </div>
     </div>
