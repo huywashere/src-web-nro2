@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="TemplateData/style.css">
     <style>
       html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
-      #unity-container.unity-desktop { width: min(1120px, 100vw); }
+      #unity-container.unity-desktop { width: min(1120px, 100vw, calc(160vh - 80px)); }
       #unity-container.unity-desktop #unity-canvas { width: 100% !important; height: auto !important; aspect-ratio: 8 / 5; display: block; touch-action: none; }
       #unity-container.unity-mobile { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; background: #000; }
       #unity-container.unity-mobile #unity-canvas { width: min(100vw, 160vh) !important; height: min(100vh, 62.5vw) !important; max-width: 100vw; max-height: 100vh; aspect-ratio: 8 / 5; object-fit: contain; touch-action: none; }
